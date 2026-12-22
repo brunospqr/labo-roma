@@ -36,3 +36,4 @@ nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:r
 @media(min-width:700px){nav{inset:0 auto 0 0;width:calc(92px + env(safe-area-inset-left));grid-template-columns:1fr;grid-auto-rows:84px;align-content:center;padding:0 0 0 env(safe-area-inset-left)}nav a{height:84px}main{margin-left:calc(92px + env(safe-area-inset-left));padding-bottom:24px}.view{max-width:1240px}.hero{max-width:none}#v-match{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 body[data-v=journal] main,body[data-v=bilan] main{padding-top:env(safe-area-inset-top)}
+.lk{display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border:1px solid var(--mute);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none}

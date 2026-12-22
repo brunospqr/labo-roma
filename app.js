@@ -1,6 +1,6 @@
 (async()=>{
 const $=i=>document.getElementById(i),NB='\u00a0',pc=x=>Math.round(x*100)+NB+'%',fr=(x,d=2)=>x.toFixed(d).replace('.',',').replace('-','−'),num=s=>parseFloat(String(s).replace(',','.')),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const{mat,sum,fit,won}=Model,O=['o1','oN','o2','oO','oU'],STAKE=10,KEY='labo-roma-v1';
+const{sum,won,predict}=Model,O=['o1','oN','o2','oO','oU'],STAKE=10,KEY='labo-roma-v1';
 let base;try{base=await(await fetch('data.json')).json()}catch(e){$('ti').textContent='Données indisponibles. Vérifie ta connexion, puis rouvre l\'app.';return}
 let S={odds:{},abs:{},res:{},bets:[]};try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
@@ -26,23 +26,19 @@ const context=f=>{const opp=isH(f)?f.a:f.h;
  if(D.cups.length&&f.d>D.cups.at(-1)[0])L.push('Les tours suivants en coupes ne sont pas encore connus.');
  L.push(...(D.notes[key(f)]||['Absences : à vérifier avant le match, puis à décocher dans Analyse.']));$('fa').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('')};
 const verdict=()=>{const b=bets[$('bt').value],o=num($('bo').value);$('bm').textContent='';if(!b)return;if(!(b.p>0)){$('vd').textContent='Ce joueur est noté absent.';return}if(!(o>1)){$('vd').textContent=`Cote juste : ${fr(1/b.p)}. Entre la cote proposée.`;return}const e=b.p*o-1;$('vd').textContent=`Cote juste : ${fr(1/b.p)}. `+(e>0?`Au-dessus : +${fr(e*10)} € attendus pour 10 €, si l'estimation est exacte.`:`En dessous : ${fr(e*10)} € attendus pour 10 €.`)};
-const draw=()=>{const f=FX[cur],k=key(f),home=isH(f),o=O.map(i=>num($(i).value)),ok=o.every(x=>x>1),done=D.results[k];let l=[f.l1,f.l2],q;if(ok){const r=fit(o);l=r.l;q=r.q}
- const M=mat(...l);q=q||[sum(M,(i,j)=>i>j),sum(M,(i,j)=>i==j),sum(M,(i,j)=>i<j)];const best=q.indexOf(Math.max(...q));
+const draw=()=>{const f=FX[cur],k=key(f),done=D.results[k],{ok,home,l,q,M,best,top,score:sb,P,scorer:pl}=predict(D,f,O.map(i=>$(i).value),absent(k));
  $('ti').textContent=done?`${f.h} ${done.s.join('-')} ${f.a}`:best==1?'Le nul est le plus probable':`${best?f.a:f.h} gagne dans ${pc(q[best])} des cas`;
  $('big').innerHTML=q.map((p,i)=>`<div class="${i==1?'n':(i==0)==home?'g':'p'}" style="flex:${p} 1 0"><b>${Math.round(p*100)}</b><span>${i==1?'Nul':esc(i?f.a:f.h)}</span></div>`).join('');
  $('src').textContent=(done?'Match terminé. ':'')+(ok?'Calculé à partir des cotes, marge du bookmaker retirée.':'Estimation provisoire du modèle seul. Saisis les 5 cotes pour affiner.');
  $('on').textContent=ok?(!S.odds[k]?`Cotes moyennes du marché, relevées le ${day(f.od||D.oddsDate)}. Tu peux les remplacer par celles de ton bookmaker.`:'Tes propres cotes, enregistrées sur cet appareil.'):'Les cotes arriveront seules quelques jours avant le match. Tu peux aussi saisir les tiennes.';$('oa').hidden=!S.odds[k]||!f.o;
- const top=[];for(let i=0;i<7;i++)for(let j=0;j<7;j++)top.push([M[i][j],i,j]);top.sort((a,b)=>b[0]-a[0]);
  $('st').textContent=`Score le plus probable${NB}: ${top[0][1]}-${top[0][2]}, seulement ${pc(top[0][0])}`;$('ax').textContent=`Chaque score en %. Lignes : buts ${f.h}. Colonnes : buts ${f.a}.`;
  let h='<div class="x"></div>'+[0,1,2,3,4,5].map(j=>`<div class="x">${j}</div>`).join('');for(let i=0;i<6;i++){h+=`<div class="x">${i}</div>`;for(let j=0;j<6;j++){const c=M[i][j]/top[0][0];h+=`<div style="background:color-mix(in srgb,var(--gold) ${Math.round(c*100)}%,var(--soft));color:${c>.45?'#2a0a10':'var(--ink)'}">${fr(M[i][j]*100,1)}</div>`}}$('hm').innerHTML=h;
  const ov=n=>sum(M,(i,j)=>i+j>n),L=[['Plus de 1,5',ov(1),'O:1.5'],['Plus de 2,5',ov(2),'O:2.5'],['Moins de 2,5',1-ov(2),'U:2.5'],['Plus de 3,5',ov(3),'O:3.5'],['Les 2 marquent',sum(M,(i,j)=>i&&j),'B'],['Roma marque 2+',sum(M,(i,j)=>(home?i:j)>1),'R:2']];
  $('bu').innerHTML=L.map(x=>row(x[0],x[1])).join('')+`<p class="m" style="margin-top:12px">Buts attendus : ${esc(f.h)} ${fr(l[0],1)}, ${esc(f.a)} ${fr(l[1],1)}.</p>`;
- const ab=absent(k),lr=home?l[0]:l[1],P=D.players.map(p=>({n:p.n,on:!ab.includes(p.n),v:1-Math.exp(-lr*(p.g+15*p.k)/(D.teamGoals+15))})).sort((a,b)=>b.v-a.v);
  $('sc').innerHTML=P.map((p,i)=>`<div class="r"><label><input type="checkbox" id="pl${i}" data-n="${esc(p.n)}" ${p.on?'checked':''}>${esc(p.n)}</label><div><i style="width:${p.on?p.v*100:0}%"></i></div><b>${p.on?pc(p.v):'–'}</b><span>${p.on?fr(1/p.v):''}</span></div>`).join('');
  $('sp').textContent=`Selon la part de chacun dans les ${D.teamGoals} buts en championnat, ramenée à un niveau prudent. Partie non testée sur 10 ans.`;
  bets={};[['Victoire '+f.h,q[0],'H'],['Match nul',q[1],'N'],['Victoire '+f.a,q[2],'A'],...L,...P.map(p=>[p.n+' buteur',p.on?p.v:0,'P:'+p.n]),...top.slice(0,10).map(t=>[`Score exact ${t[1]}-${t[2]}`,t[0],`S:${t[1]}-${t[2]}`])].forEach(x=>bets[x[2]]={n:x[0],p:x[1]});
  const c=$('bt').value;$('bt').innerHTML=Object.entries(bets).map(([c,b])=>`<option value="${esc(c)}">${esc(b.n)}</option>`).join('');$('bt').value=c in bets?c:['H','N','A'][best];$('ba').disabled=!!done||started(f);$('ba').textContent=$('ba').disabled?'Match commencé ou joué':'Ajouter au journal fictif';
- const sb=top.find(x=>best==0?x[1]>x[2]:best==1?x[1]==x[2]:x[1]<x[2]),pl=P.find(p=>p.on);
  const lv=p=>p>=.6?'Assez probable':p>=.45?'Environ une chance sur deux':p>=.25?'Incertain':'Très incertain';
  $('pm').textContent=`${f.h} – ${f.a}, ${day(f.d)}${hour(f)}`;$('l1').textContent=`Victoire ${f.h}`;$('l2').textContent=`Victoire ${f.a}`;
  $('su').innerHTML=[['Résultat',best==1?'Match nul':'Victoire '+(best?f.a:f.h),q[best]],['Score exact',`${f.h} ${sb[1]}-${sb[2]} ${f.a}`,sb[0]],['Buteur',pl?pl.n:'Aucun joueur coché',pl?pl.v:0]].map(x=>`<div class="pl"><span>${x[0]}</span><em>${lv(x[2])}</em><strong>${esc(x[1])}</strong><b>${pc(x[2])}</b><div><i style="width:${x[2]*100}%"></i></div></div>`).join('');
@@ -75,6 +71,17 @@ const bilan=()=>{$('cal').innerHTML=[['Moins de 30 %',.241,.094,53],['30 à 45 %
  $('ft').textContent=`Données automatiques${base.checked?`, dernier changement le ${new Date(base.checked).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}`:''}. Sources : Bzzoiro Sports Data pour la saison en cours, football-data pour l'historique. Dates susceptibles de changer.`};
 const V=['match','analyse','journal','bilan'],route=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'match';V.forEach(v=>$('v-'+v).hidden=v!=h);document.querySelector('.top').style.display=h=='match'||h=='analyse'?'':'none';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.dataset.v=h;scrollTo(0,0);if(h=='journal')curve()};
 addEventListener('hashchange',route);const ro=new ResizeObserver(()=>curve());ro.observe($('v-journal'));
+// Rappel la veille : la clé d'envoi est créée sur l'appareil, puis confiée à GitHub par l'utilisateur.
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const canPush='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window&&self===top;
+if(!canPush){$('nb').hidden=true;$('nm').textContent='Ouvre Labo Roma depuis son icône sur l\'écran d\'accueil pour activer le rappel.'}
+else if(Notification.permission=='granted'&&S.push)$('nb').textContent='Créer un nouveau code';
+$('nb').onclick=async()=>{const m=$('nm');try{if(await Notification.requestPermission()!='granted'){m.textContent='Notifications refusées. Autorise-les dans Réglages > Notifications > Labo Roma, puis réessaie.';return}
+ m.textContent='Activation…';const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),pub=await crypto.subtle.exportKey('raw',kp.publicKey),jwk=await crypto.subtle.exportKey('jwk',kp.privateKey),reg=await navigator.serviceWorker.ready;
+ await(await reg.pushManager.getSubscription())?.unsubscribe();const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(pub)});
+ $('nc').value=btoa(JSON.stringify({s:sub.toJSON(),pub:b64(pub),prv:jwk.d}));$('nz').hidden=false;S.push=1;save();$('nb').textContent='Créer un nouveau code';m.textContent='C\'est autorisé. Il reste à copier le code dans GitHub.';
+ await reg.showNotification('Labo Roma',{body:'Voilà à quoi ressemblera ton rappel, la veille du match.',icon:'icons/icon-192.png',tag:'essai'})}catch(e){m.textContent='Activation impossible : '+e.message}};
+$('ny').onclick=async()=>{try{await navigator.clipboard.writeText($('nc').value);$('nm').textContent='Code copié. Colle-le dans GitHub.'}catch(e){$('nc').select();$('nm').textContent='Le code est sélectionné : copie-le.'}};
 build();load(Math.max(0,next()));journal();bilan();route();
 let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>18e5)location.reload()});
 if('serviceWorker'in navigator&&self===top&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});

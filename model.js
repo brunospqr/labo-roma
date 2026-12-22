@@ -10,5 +10,13 @@ const fit=o=>{let q=o.slice(0,3).map(x=>1/x);const s=q[0]+q[1]+q[2];q=q.map(x=>x
  for(const g of grid()){const e=(g[2]-q[0])**2+(g[3]-q[1])**2+(g[4]-q[2])**2+(g[5]-t)**2;if(e<best){best=e;R=g}}return{l:[R[0],R[1]],q}};
 // Un pari est-il gagné ? score [domicile, extérieur], buteurs de la Roma {nom: buts}
 const won=(c,s,sc,home)=>{const[h,a]=s,[k,v]=c.split(':');switch(k){case'H':return h>a;case'N':return h==a;case'A':return h<a;case'O':return h+a>+v;case'U':return h+a<+v;case'B':return h>0&&a>0;case'R':return(home?h:a)>=+v;case'S':return v==h+'-'+a;case'P':return(sc?.[v]||0)>0}};
-return{mat,sum,fit,won}})();
+// Prédiction complète d'un match, commune à l'app et à la notification
+const num=s=>parseFloat(String(s).replace(',','.'));
+const predict=(D,f,odds,absents)=>{const o=(odds||[]).map(num),ok=o.length==5&&o.every(x=>x>1),home=f.h=='Roma';let l=[f.l1,f.l2],q;if(ok){const r=fit(o);l=r.l;q=r.q}
+ const M=mat(...l);q=q||[sum(M,(i,j)=>i>j),sum(M,(i,j)=>i==j),sum(M,(i,j)=>i<j)];const best=q.indexOf(Math.max(...q)),top=[];
+ for(let i=0;i<7;i++)for(let j=0;j<7;j++)top.push([M[i][j],i,j]);top.sort((a,b)=>b[0]-a[0]);
+ const score=top.find(x=>best==0?x[1]>x[2]:best==1?x[1]==x[2]:x[1]<x[2]),lr=home?l[0]:l[1];
+ const P=D.players.map(p=>({n:p.n,on:!absents.includes(p.n),v:1-Math.exp(-lr*(p.g+15*p.k)/(D.teamGoals+15))})).sort((a,b)=>b.v-a.v);
+ return{ok,home,l,q,M,best,top,score,P,scorer:P.find(p=>p.on)}};
+return{mat,sum,fit,won,predict}})();
 if(typeof module!='undefined')module.exports=Model;

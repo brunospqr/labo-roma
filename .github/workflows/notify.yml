@@ -1,0 +1,33 @@
+name: Rappel la veille du match
+on:
+  schedule:
+    - cron: "43 16,18 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Envoyer un essai tout de suite
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: { group: donnees, cancel-in-progress: false }
+jobs:
+  rappel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock --ignore-scripts web-push@3.6.7
+      - run: node scripts/notify.js
+        env:
+          PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+          TEST: ${{ inputs.test || 'false' }}
+      - name: Note le rappel envoyé
+        run: |
+          git add notified.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rappel envoyé"
+          git pull --rebase origin main
+          git push origin HEAD:main
