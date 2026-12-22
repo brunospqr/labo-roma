@@ -22,10 +22,11 @@
 <section id="v-match" class="view">
  <div class="hero"><h1 id="ti">Chargement…</h1><div class="big" id="big"></div><p class="m" id="src"></p></div>
  <div class="cols">
-  <article class="pred"><h2>Ma prédiction</h2><dl id="su"></dl><p id="sn"></p></article>
-  <article><h2>Cotes du match</h2><div class="odds">
-   <label>1<input id="o1" inputmode="decimal"></label><label>N<input id="oN" inputmode="decimal"></label><label>2<input id="o2" inputmode="decimal"></label>
-   <label>Plus de 2,5<input id="oO" inputmode="decimal"></label><label>Moins de 2,5<input id="oU" inputmode="decimal"></label></div>
+  <article class="pred"><h2>Ma prédiction</h2><p class="pm" id="pm"></p><div id="su"></div><p id="sn"></p></article>
+  <article class="full"><h2>Les cotes de ton bookmaker</h2><p>Recopie-les ici avant le match : la prédiction se recalcule aussitôt.</p>
+   <div class="odds"><fieldset><legend>Qui gagne ?</legend><label><span id="l1"></span><input id="o1" inputmode="decimal"></label><label><span>Match nul</span><input id="oN" inputmode="decimal"></label><label><span id="l2"></span><input id="o2" inputmode="decimal"></label></fieldset>
+   <fieldset><legend>Combien de buts en tout ?</legend><label><span>3 ou plus</span><input id="oO" inputmode="decimal"></label><label><span>2 ou moins</span><input id="oU" inputmode="decimal"></label></fieldset></div>
+   <p class="m">« 3 ou plus » s'appelle aussi « plus de 2,5 », et « 2 ou moins » s'appelle « moins de 2,5 ».</p>
    <p class="m" id="on"></p></article>
   <article><h2>Forme</h2><div id="fo"></div></article>
   <article><h2>Fatigue et absences</h2><ul id="fa"></ul></article>

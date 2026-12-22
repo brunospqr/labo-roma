@@ -42,7 +42,9 @@ const draw=()=>{const f=FX[cur],k=key(f),home=isH(f),o=O.map(i=>num($(i).value))
  bets={};[['Victoire '+f.h,q[0],'H'],['Match nul',q[1],'N'],['Victoire '+f.a,q[2],'A'],...L,...P.map(p=>[p.n+' buteur',p.on?p.v:0,'P:'+p.n]),...top.slice(0,10).map(t=>[`Score exact ${t[1]}-${t[2]}`,t[0],`S:${t[1]}-${t[2]}`])].forEach(x=>bets[x[2]]={n:x[0],p:x[1]});
  const c=$('bt').value;$('bt').innerHTML=Object.entries(bets).map(([c,b])=>`<option value="${esc(c)}">${esc(b.n)}</option>`).join('');$('bt').value=c in bets?c:['H','N','A'][best];$('ba').disabled=!!done||f.d<now();$('ba').textContent=$('ba').disabled?'Match déjà joué':'Ajouter au journal fictif';
  const sb=top.find(x=>best==0?x[1]>x[2]:best==1?x[1]==x[2]:x[1]<x[2]),pl=P.find(p=>p.on);
- $('su').innerHTML=[['1N2',best==1?'Match nul':'Victoire '+(best?f.a:f.h),q[best]],['Score exact',sb[1]+'-'+sb[2],sb[0]],['Buteur',pl?pl.n:'Aucun coché',pl?pl.v:0]].map(x=>`<div><dt>${x[0]}</dt><dd class="v">${esc(x[1])}</dd><dd>${pc(x[2])}</dd></div>`).join('');
+ const lv=p=>p>=.6?'Assez probable':p>=.45?'Environ une chance sur deux':p>=.25?'Incertain':'Très incertain';
+ $('pm').textContent=`${f.h} – ${f.a}, ${day(f.d)}`;$('l1').textContent=`Victoire ${f.h}`;$('l2').textContent=`Victoire ${f.a}`;
+ $('su').innerHTML=[['Résultat',best==1?'Match nul':'Victoire '+(best?f.a:f.h),q[best]],['Score exact',`${f.h} ${sb[1]}-${sb[2]} ${f.a}`,sb[0]],['Buteur',pl?pl.n:'Aucun joueur coché',pl?pl.v:0]].map(x=>`<div class="pl"><span>${x[0]}</span><em>${lv(x[2])}</em><strong>${esc(x[1])}</strong><b>${pc(x[2])}</b><div><i style="width:${x[2]*100}%"></i></div></div>`).join('');
  $('sn').textContent=(ok?'':'Provisoire, sans les cotes. ')+(q[best]<.5?'Match ouvert : moins d\'une chance sur deux. ':'')+`Le score exact sera faux environ ${Math.round((1-sb[0])*10)} fois sur 10.`;
  context(f);verdict()};
 const load=i=>{cur=i;const f=FX[i],k=key(f),o=S.odds[k]||f.o||[],r=D.results[k];O.forEach((x,j)=>$(x).value=o[j]??'');$('rh').textContent=f.h;$('ra').textContent=f.a;$('r1').value=r?r.s[0]:'';$('r2').value=r?r.s[1]:'';
