@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Labo Roma app</title>
+<meta name="claude:search" content="Application de probabilités pour les matchs de l'AS Roma, à quatre onglets : match à venir, analyse des scores et buteurs, journal de paris fictifs et bilan sur dix saisons. On saisit les cotes et le résultat final, les paris fictifs se règlent seuls. Bordeaux et or, pronostics football.">
+<meta name="description" content="Probabilités et journal de paris fictifs pour les matchs de la Roma.">
+<meta name="theme-color" content="#7d1128">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Labo Roma">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<nav id="nav" aria-label="Rubriques">
+<a href="#match"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg>Match</a>
+<a href="#analyse"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Analyse</a>
+<a href="#journal"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Journal</a>
+<a href="#bilan"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Bilan</a>
+</nav>
+<main>
+<header class="top"><label for="fx">Match<select id="fx"></select></label></header>
+
+<section id="v-match" class="view">
+ <div class="hero"><h1 id="ti">Chargement…</h1><div class="big" id="big"></div><p class="m" id="src"></p></div>
+ <div class="cols">
+  <article class="pred"><h2>Ma prédiction</h2><dl id="su"></dl><p id="sn"></p></article>
+  <article><h2>Cotes du match</h2><div class="odds">
+   <label>1<input id="o1" inputmode="decimal"></label><label>N<input id="oN" inputmode="decimal"></label><label>2<input id="o2" inputmode="decimal"></label>
+   <label>Plus de 2,5<input id="oO" inputmode="decimal"></label><label>Moins de 2,5<input id="oU" inputmode="decimal"></label></div>
+   <p class="m" id="on"></p></article>
+  <article><h2>Forme</h2><div id="fo"></div></article>
+  <article><h2>Fatigue et absences</h2><ul id="fa"></ul></article>
+  <article class="wide"><h2>Résultat final</h2><p class="m">Saisis-le après le match : tes paris fictifs se règlent, la forme et les stats se recalculent, et l'app passe au match suivant.</p>
+   <div class="res"><label><span id="rh"></span><input id="r1" type="number" min="0" max="15" inputmode="numeric"></label><label><span id="ra"></span><input id="r2" type="number" min="0" max="15" inputmode="numeric"></label></div>
+   <p class="m">Buts des joueurs de la Roma</p><div class="sc2" id="rs"></div>
+   <button id="rv">Valider le résultat</button><p id="rm" role="status"></p></article>
+ </div>
+</section>
+
+<section id="v-analyse" class="view" hidden><div class="cols">
+ <article><h2 id="st"></h2><p class="m" id="ax"></p><div class="hm" id="hm"></div></article>
+ <article><h2>Les buts</h2><p class="m">Probabilité, puis cote juste : en dessous, le pari est perdant à long terme.</p><div id="bu"></div></article>
+ <article><h2>Buteur de la Roma</h2><p class="m">Décoche un joueur absent.</p><div id="sc"></div><p class="m" id="sp"></p></article>
+ <article><h2>Tester un pari</h2><p class="m">Compare une cote à la cote juste, puis ajoute le pari fictif au journal.</p>
+  <label>Pari<select id="bt"></select></label><label style="margin-top:12px">Cote proposée<input id="bo" inputmode="decimal" placeholder="ex. 1,70"></label>
+  <p class="vd" id="vd" aria-live="polite"></p><button id="ba">Ajouter au journal fictif</button><p id="bm" role="status"></p></article>
+</div></section>
+
+<section id="v-journal" class="view" hidden><h1>Journal fictif</h1><p>Chaque pari compte pour 10 € fictifs. Aucun argent réel n'est engagé.</p>
+ <div class="k" id="jk"></div><svg id="jg" role="img" aria-label="Évolution du solde fictif"></svg><div id="jl"></div>
+ <details><summary>Sauvegarder ou transférer mes données</summary><p class="m">Le journal reste sur cet appareil. Copie ce texte, puis colle-le ici sur ton autre appareil.</p><textarea id="bk" rows="4" aria-label="Sauvegarde"></textarea><div class="row"><button id="bc">Copier ma sauvegarde</button><button id="br" class="alt">Restaurer le texte collé</button></div><p id="bs" role="status"></p></details>
+</section>
+
+<section id="v-bilan" class="view" hidden><h1>10 saisons testées</h1><p>380 matchs de la Roma en Serie A, de 2016-17 à 2025-26.</p>
+ <div class="k"><div><b>63 %</b>de bons résultats 1N2 en suivant les cotes</div><div><b>59 %</b>sur plus ou moins de 2,5 buts</div><div><b>13 %</b>de scores exacts, soit 1 sur 8</div><div><b>−32 %</b>de rendement en pariant contre les cotes avec le modèle seul</div></div>
+ <div class="cols"><article><h2>Grande favorite, elle gagne plus que prévu</h2><p>À 60 % ou plus selon les cotes : 96 victoires sur 117, soit 82 % contre 68 % attendus. Rendement passé : +14 %.</p><p class="m">Une piste, pas une preuve : repérée après coup, sur peu de matchs. Ton journal servira à la vérifier.</p><div id="cal"></div></article>
+ <article><h2>Saison par saison</h2><table><thead><tr><th>Saison</th><th>V</th><th>N</th><th>D</th><th>Buts</th><th>Pts/m.</th></tr></thead><tbody id="se"></tbody></table></article></div>
+ <p class="m" id="ft"></p>
+</section>
+<footer><p>Des probabilités, pas des certitudes : la marge des bookmakers fait perdre la plupart des parieurs. Interdit aux moins de 18 ans. Aide : joueurs-info-service.fr, 09 74 75 13 13.</p></footer>
+</main>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>

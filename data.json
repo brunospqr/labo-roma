@@ -1,0 +1,785 @@
+{
+ "updated": "2026-12-20",
+ "oddsDate": "2026-12-21",
+ "season": 2026,
+ "fixtures": [
+  {
+   "d": "2027-01-02",
+   "h": "Roma",
+   "a": "Frosinone",
+   "l1": 2.792,
+   "l2": 1.493,
+   "o": [
+    "1,41",
+    "5,64",
+    "6,61",
+    "1,30",
+    "3,50"
+   ]
+  },
+  {
+   "d": "2027-01-06",
+   "h": "Venezia",
+   "a": "Roma",
+   "l1": 0.729,
+   "l2": 1.932
+  },
+  {
+   "d": "2027-01-09",
+   "h": "Roma",
+   "a": "Milan",
+   "l1": 1.561,
+   "l2": 1.226
+  },
+  {
+   "d": "2027-01-17",
+   "h": "Atalanta",
+   "a": "Roma",
+   "l1": 1.438,
+   "l2": 1.626
+  },
+  {
+   "d": "2027-01-24",
+   "h": "Roma",
+   "a": "Udinese",
+   "l1": 2.141,
+   "l2": 0.872
+  },
+  {
+   "d": "2027-01-31",
+   "h": "Monza",
+   "a": "Roma",
+   "l1": 1.083,
+   "l2": 2.097
+  },
+  {
+   "d": "2027-02-07",
+   "h": "Roma",
+   "a": "Torino",
+   "l1": 2.025,
+   "l2": 0.9
+  },
+  {
+   "d": "2027-02-14",
+   "h": "Roma",
+   "a": "Parma",
+   "l1": 2.067,
+   "l2": 0.676
+  },
+  {
+   "d": "2027-02-21",
+   "h": "Sassuolo",
+   "a": "Roma",
+   "l1": 1.118,
+   "l2": 2.1
+  },
+  {
+   "d": "2027-02-28",
+   "h": "Roma",
+   "a": "Venezia",
+   "l1": 2.212,
+   "l2": 0.637
+  },
+  {
+   "d": "2027-03-07",
+   "h": "Juventus",
+   "a": "Roma",
+   "l1": 1.371,
+   "l2": 1.248
+  },
+  {
+   "d": "2027-03-14",
+   "h": "Genoa",
+   "a": "Roma",
+   "l1": 0.908,
+   "l2": 1.721
+  },
+  {
+   "d": "2027-03-21",
+   "h": "Roma",
+   "a": "Lecce",
+   "l1": 2.176,
+   "l2": 0.655
+  },
+  {
+   "d": "2027-04-04",
+   "h": "Roma",
+   "a": "Bologna",
+   "l1": 1.663,
+   "l2": 1.024
+  },
+  {
+   "d": "2027-04-11",
+   "h": "Inter",
+   "a": "Roma",
+   "l1": 1.973,
+   "l2": 1.43
+  },
+  {
+   "d": "2027-04-18",
+   "h": "Roma",
+   "a": "Lazio",
+   "l1": 1.625,
+   "l2": 1.217
+  },
+  {
+   "d": "2027-04-25",
+   "h": "Frosinone",
+   "a": "Roma",
+   "l1": 1.708,
+   "l2": 2.439
+  },
+  {
+   "d": "2027-05-02",
+   "h": "Roma",
+   "a": "Napoli",
+   "l1": 1.403,
+   "l2": 1.109
+  },
+  {
+   "d": "2027-05-09",
+   "h": "Fiorentina",
+   "a": "Roma",
+   "l1": 1.134,
+   "l2": 1.82
+  },
+  {
+   "d": "2027-05-16",
+   "h": "Milan",
+   "a": "Roma",
+   "l1": 1.403,
+   "l2": 1.364
+  },
+  {
+   "d": "2027-05-23",
+   "h": "Roma",
+   "a": "Como",
+   "l1": 1.373,
+   "l2": 1.19
+  },
+  {
+   "d": "2027-05-30",
+   "h": "Cagliari",
+   "a": "Roma",
+   "l1": 0.843,
+   "l2": 1.756
+  }
+ ],
+ "cups": [
+  [
+   "2027-01-12",
+   "Coupe d'Italie",
+   "Vérone"
+  ],
+  [
+   "2027-01-19",
+   "Ligue des champions",
+   "AEK Athènes"
+  ],
+  [
+   "2027-01-27",
+   "Ligue des champions",
+   "Lille"
+  ]
+ ],
+ "form": {
+  "Atalanta": [
+   [
+    "N",
+    "Atalanta 4-4 Inter"
+   ],
+   [
+    "V",
+    "Lecce 1-2 Atalanta"
+   ],
+   [
+    "N",
+    "Lazio 2-2 Atalanta"
+   ],
+   [
+    "V",
+    "Atalanta 3-0 Genoa"
+   ],
+   [
+    "N",
+    "Atalanta 2-2 Napoli"
+   ]
+  ],
+  "Bologna": [
+   [
+    "N",
+    "Bologna 1-1 Udinese"
+   ],
+   [
+    "N",
+    "Venezia 0-0 Bologna"
+   ],
+   [
+    "V",
+    "Bologna 1-0 Roma"
+   ],
+   [
+    "D",
+    "Como 2-1 Bologna"
+   ],
+   [
+    "V",
+    "Fiorentina 1-3 Bologna"
+   ]
+  ],
+  "Cagliari": [
+   [
+    "D",
+    "Como 2-0 Cagliari"
+   ],
+   [
+    "D",
+    "Cagliari 0-1 Milan"
+   ],
+   [
+    "D",
+    "Fiorentina 3-1 Cagliari"
+   ],
+   [
+    "N",
+    "Cagliari 0-0 Venezia"
+   ],
+   [
+    "D",
+    "Torino 1-0 Cagliari"
+   ]
+  ],
+  "Como": [
+   [
+    "V",
+    "Como 2-0 Cagliari"
+   ],
+   [
+    "V",
+    "Como 3-0 Juventus"
+   ],
+   [
+    "D",
+    "Monza 2-0 Como"
+   ],
+   [
+    "V",
+    "Como 2-1 Bologna"
+   ],
+   [
+    "N",
+    "Milan 1-1 Como"
+   ]
+  ],
+  "Fiorentina": [
+   [
+    "D",
+    "Monza 3-0 Fiorentina"
+   ],
+   [
+    "D",
+    "Udinese 1-0 Fiorentina"
+   ],
+   [
+    "V",
+    "Fiorentina 3-1 Cagliari"
+   ],
+   [
+    "D",
+    "Parma 1-0 Fiorentina"
+   ],
+   [
+    "D",
+    "Fiorentina 1-3 Bologna"
+   ]
+  ],
+  "Frosinone": [
+   [
+    "D",
+    "Milan 5-1 Frosinone"
+   ],
+   [
+    "V",
+    "Frosinone 3-0 Parma"
+   ],
+   [
+    "N",
+    "Frosinone 4-4 Inter"
+   ],
+   [
+    "V",
+    "Udinese 2-3 Frosinone"
+   ],
+   [
+    "D",
+    "Frosinone 2-6 Lazio"
+   ]
+  ],
+  "Genoa": [
+   [
+    "V",
+    "Sassuolo 0-2 Genoa"
+   ],
+   [
+    "D",
+    "Inter 4-0 Genoa"
+   ],
+   [
+    "N",
+    "Genoa 2-2 Torino"
+   ],
+   [
+    "D",
+    "Atalanta 3-0 Genoa"
+   ],
+   [
+    "D",
+    "Genoa 0-2 Udinese"
+   ]
+  ],
+  "Inter": [
+   [
+    "N",
+    "Atalanta 4-4 Inter"
+   ],
+   [
+    "V",
+    "Inter 4-0 Genoa"
+   ],
+   [
+    "N",
+    "Frosinone 4-4 Inter"
+   ],
+   [
+    "N",
+    "Inter 3-3 Torino"
+   ],
+   [
+    "V",
+    "Lecce 1-5 Inter"
+   ]
+  ],
+  "Juventus": [
+   [
+    "V",
+    "Juventus 4-0 Venezia"
+   ],
+   [
+    "D",
+    "Como 3-0 Juventus"
+   ],
+   [
+    "V",
+    "Juventus 4-0 Udinese"
+   ],
+   [
+    "D",
+    "Juventus 1-2 Monza"
+   ],
+   [
+    "V",
+    "Roma 0-3 Juventus"
+   ]
+  ],
+  "Lazio": [
+   [
+    "V",
+    "Lazio 3-0 Lecce"
+   ],
+   [
+    "V",
+    "Torino 1-2 Lazio"
+   ],
+   [
+    "N",
+    "Lazio 2-2 Atalanta"
+   ],
+   [
+    "V",
+    "Lazio 2-1 Roma"
+   ],
+   [
+    "V",
+    "Frosinone 2-6 Lazio"
+   ]
+  ],
+  "Lecce": [
+   [
+    "D",
+    "Lazio 3-0 Lecce"
+   ],
+   [
+    "D",
+    "Lecce 1-2 Atalanta"
+   ],
+   [
+    "V",
+    "Napoli 0-1 Lecce"
+   ],
+   [
+    "D",
+    "Lecce 0-1 Sassuolo"
+   ],
+   [
+    "D",
+    "Lecce 1-5 Inter"
+   ]
+  ],
+  "Milan": [
+   [
+    "V",
+    "Milan 5-1 Frosinone"
+   ],
+   [
+    "V",
+    "Cagliari 0-1 Milan"
+   ],
+   [
+    "V",
+    "Milan 1-0 Parma"
+   ],
+   [
+    "N",
+    "Napoli 1-1 Milan"
+   ],
+   [
+    "N",
+    "Milan 1-1 Como"
+   ]
+  ],
+  "Monza": [
+   [
+    "V",
+    "Monza 3-0 Fiorentina"
+   ],
+   [
+    "D",
+    "Roma 4-0 Monza"
+   ],
+   [
+    "V",
+    "Monza 2-0 Como"
+   ],
+   [
+    "V",
+    "Juventus 1-2 Monza"
+   ],
+   [
+    "V",
+    "Venezia 1-2 Monza"
+   ]
+  ],
+  "Napoli": [
+   [
+    "V",
+    "Napoli 1-0 Torino"
+   ],
+   [
+    "N",
+    "Sassuolo 0-0 Napoli"
+   ],
+   [
+    "D",
+    "Napoli 0-1 Lecce"
+   ],
+   [
+    "N",
+    "Napoli 1-1 Milan"
+   ],
+   [
+    "N",
+    "Atalanta 2-2 Napoli"
+   ]
+  ],
+  "Parma": [
+   [
+    "D",
+    "Parma 1-5 Roma"
+   ],
+   [
+    "D",
+    "Frosinone 3-0 Parma"
+   ],
+   [
+    "D",
+    "Milan 1-0 Parma"
+   ],
+   [
+    "V",
+    "Parma 1-0 Fiorentina"
+   ],
+   [
+    "D",
+    "Sassuolo 4-1 Parma"
+   ]
+  ],
+  "Roma": [
+   [
+    "V",
+    "Parma 1-5 Roma"
+   ],
+   [
+    "V",
+    "Roma 4-0 Monza"
+   ],
+   [
+    "D",
+    "Bologna 1-0 Roma"
+   ],
+   [
+    "D",
+    "Lazio 2-1 Roma"
+   ],
+   [
+    "D",
+    "Roma 0-3 Juventus"
+   ]
+  ],
+  "Sassuolo": [
+   [
+    "D",
+    "Sassuolo 0-2 Genoa"
+   ],
+   [
+    "N",
+    "Sassuolo 0-0 Napoli"
+   ],
+   [
+    "D",
+    "Venezia 2-1 Sassuolo"
+   ],
+   [
+    "V",
+    "Lecce 0-1 Sassuolo"
+   ],
+   [
+    "V",
+    "Sassuolo 4-1 Parma"
+   ]
+  ],
+  "Torino": [
+   [
+    "D",
+    "Napoli 1-0 Torino"
+   ],
+   [
+    "D",
+    "Torino 1-2 Lazio"
+   ],
+   [
+    "N",
+    "Genoa 2-2 Torino"
+   ],
+   [
+    "N",
+    "Inter 3-3 Torino"
+   ],
+   [
+    "V",
+    "Torino 1-0 Cagliari"
+   ]
+  ],
+  "Udinese": [
+   [
+    "N",
+    "Bologna 1-1 Udinese"
+   ],
+   [
+    "V",
+    "Udinese 1-0 Fiorentina"
+   ],
+   [
+    "D",
+    "Juventus 4-0 Udinese"
+   ],
+   [
+    "D",
+    "Udinese 2-3 Frosinone"
+   ],
+   [
+    "V",
+    "Genoa 0-2 Udinese"
+   ]
+  ],
+  "Venezia": [
+   [
+    "D",
+    "Juventus 4-0 Venezia"
+   ],
+   [
+    "N",
+    "Venezia 0-0 Bologna"
+   ],
+   [
+    "V",
+    "Venezia 2-1 Sassuolo"
+   ],
+   [
+    "N",
+    "Cagliari 0-0 Venezia"
+   ],
+   [
+    "D",
+    "Venezia 1-2 Monza"
+   ]
+  ]
+ },
+ "seasons": [
+  {
+   "s": 2016,
+   "n": 38,
+   "w": 28,
+   "d": 3,
+   "l": 7,
+   "gf": 90,
+   "ga": 38
+  },
+  {
+   "s": 2017,
+   "n": 38,
+   "w": 23,
+   "d": 8,
+   "l": 7,
+   "gf": 61,
+   "ga": 28
+  },
+  {
+   "s": 2018,
+   "n": 38,
+   "w": 18,
+   "d": 12,
+   "l": 8,
+   "gf": 66,
+   "ga": 48
+  },
+  {
+   "s": 2019,
+   "n": 38,
+   "w": 21,
+   "d": 7,
+   "l": 10,
+   "gf": 77,
+   "ga": 51
+  },
+  {
+   "s": 2020,
+   "n": 38,
+   "w": 18,
+   "d": 9,
+   "l": 11,
+   "gf": 68,
+   "ga": 55
+  },
+  {
+   "s": 2021,
+   "n": 38,
+   "w": 18,
+   "d": 9,
+   "l": 11,
+   "gf": 59,
+   "ga": 43
+  },
+  {
+   "s": 2022,
+   "n": 38,
+   "w": 18,
+   "d": 9,
+   "l": 11,
+   "gf": 50,
+   "ga": 38
+  },
+  {
+   "s": 2023,
+   "n": 38,
+   "w": 18,
+   "d": 9,
+   "l": 11,
+   "gf": 65,
+   "ga": 46
+  },
+  {
+   "s": 2024,
+   "n": 38,
+   "w": 20,
+   "d": 9,
+   "l": 9,
+   "gf": 56,
+   "ga": 35
+  },
+  {
+   "s": 2025,
+   "n": 38,
+   "w": 23,
+   "d": 4,
+   "l": 11,
+   "gf": 59,
+   "ga": 31
+  },
+  {
+   "s": 2026,
+   "n": 16,
+   "w": 10,
+   "d": 3,
+   "l": 3,
+   "gf": 41,
+   "ga": 17
+  }
+ ],
+ "last": [
+  "2026-12-19",
+  "Serie A",
+  "Juventus"
+ ],
+ "results": {},
+ "teamGoals": 41,
+ "players": [
+  {
+   "n": "Malen",
+   "g": 14,
+   "k": 0.2
+  },
+  {
+   "n": "Soulé",
+   "g": 5,
+   "k": 0.12
+  },
+  {
+   "n": "Mora",
+   "g": 5,
+   "k": 0.1
+  },
+  {
+   "n": "Pisilli",
+   "g": 3,
+   "k": 0.07
+  },
+  {
+   "n": "Castro",
+   "g": 2,
+   "k": 0.12
+  },
+  {
+   "n": "Hermoso",
+   "g": 2,
+   "k": 0.035
+  },
+  {
+   "n": "Koné",
+   "g": 2,
+   "k": 0.05
+  },
+  {
+   "n": "Dybala",
+   "g": 0,
+   "k": 0.12
+  }
+ ],
+ "notes": {
+  "Roma-Frosinone": [
+   "Pellegrini, Mancini et Wesley visent un retour pour ce match.",
+   "Molina devrait être trop juste.",
+   "Gasperini est suspendu.",
+   "Soulé est annoncé titulaire devant Dybala."
+  ]
+ }
+}
