@@ -10,7 +10,8 @@ App web installable (iPad, iPhone, Android, ordinateur). Aucun outil à installe
 Le code et `data.json` sont publics. Les cotes, résultats saisis et paris fictifs restent sur ton appareil.
 
 ## Fichiers
-- `data.json` : calendrier, forme, saisons, buteurs, absences. C'est le seul fichier à actualiser.
+- `data.json` : calendrier, forme, saisons, buteurs, absences. Il est actualisé cinq fois par jour par GitHub Actions.
 - `model.js` : calcul des probabilités et règlement des paris.
 - `app.js`, `app.css`, `index.html` : l'interface.
+- `scripts/update.py` : mise à jour automatique depuis Bzzoiro Sports Data. La clé est dans le secret `BSD_TOKEN`.
 - `sw.js` : fonctionnement hors ligne.

@@ -23,14 +23,14 @@
  <div class="hero"><h1 id="ti">Chargement…</h1><div class="big" id="big"></div><p class="m" id="src"></p></div>
  <div class="cols">
   <article class="pred"><h2>Ma prédiction</h2><p class="pm" id="pm"></p><div id="su"></div><p id="sn"></p></article>
-  <article class="full"><h2>Les cotes de ton bookmaker</h2><p>Recopie-les ici avant le match : la prédiction se recalcule aussitôt.</p>
+  <article class="full"><h2>Les cotes du match</h2><p>Elles arrivent toutes seules. Si tu les modifies, la prédiction se recalcule aussitôt.</p>
    <div class="odds"><fieldset><legend>Qui gagne ?</legend><label><span id="l1"></span><input id="o1" inputmode="decimal"></label><label><span>Match nul</span><input id="oN" inputmode="decimal"></label><label><span id="l2"></span><input id="o2" inputmode="decimal"></label></fieldset>
    <fieldset><legend>Combien de buts en tout ?</legend><label><span>3 ou plus</span><input id="oO" inputmode="decimal"></label><label><span>2 ou moins</span><input id="oU" inputmode="decimal"></label></fieldset></div>
    <p class="m">« 3 ou plus » s'appelle aussi « plus de 2,5 », et « 2 ou moins » s'appelle « moins de 2,5 ».</p>
-   <p class="m" id="on"></p></article>
+   <p class="m" id="on"></p><button id="oa" class="alt" hidden>Reprendre les cotes automatiques</button></article>
   <article><h2>Forme</h2><div id="fo"></div></article>
   <article><h2>Fatigue et absences</h2><ul id="fa"></ul></article>
-  <article class="wide"><h2>Résultat final</h2><p class="m">Saisis-le après le match : tes paris fictifs se règlent, la forme et les stats se recalculent, et l'app passe au match suivant.</p>
+  <article class="wide" id="rz"><h2>Résultat final</h2><p class="m">Il arrive seul après le match : tes paris fictifs se règlent et l'app passe au match suivant. Si tu es pressé, saisis-le ici.</p>
    <div class="res"><label><span id="rh"></span><input id="r1" type="number" min="0" max="15" inputmode="numeric"></label><label><span id="ra"></span><input id="r2" type="number" min="0" max="15" inputmode="numeric"></label></div>
    <p class="m">Buts des joueurs de la Roma</p><div class="sc2" id="rs"></div>
    <button id="rv">Valider le résultat</button><p id="rm" role="status"></p></article>
@@ -40,7 +40,7 @@
 <section id="v-analyse" class="view" hidden><div class="cols">
  <article><h2 id="st"></h2><p class="m" id="ax"></p><div class="hm" id="hm"></div></article>
  <article><h2>Les buts</h2><p class="m">Probabilité, puis cote juste : en dessous, le pari est perdant à long terme.</p><div id="bu"></div></article>
- <article><h2>Buteur de la Roma</h2><p class="m">Décoche un joueur absent.</p><div id="sc"></div><p class="m" id="sp"></p></article>
+ <article><h2>Buteur de la Roma</h2><p class="m">Les blessés et suspendus connus sont décochés. Corrige si besoin.</p><div id="sc"></div><p class="m" id="sp"></p></article>
  <article><h2>Tester un pari</h2><p class="m">Compare une cote à la cote juste, puis ajoute le pari fictif au journal.</p>
   <label>Pari<select id="bt"></select></label><label style="margin-top:12px">Cote proposée<input id="bo" inputmode="decimal" placeholder="ex. 1,70"></label>
   <p class="vd" id="vd" aria-live="polite"></p><button id="ba">Ajouter au journal fictif</button><p id="bm" role="status"></p></article>

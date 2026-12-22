@@ -1,0 +1,32 @@
+name: Mise à jour des données
+on:
+  schedule:
+    - cron: "17 6,12,15,19,22 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/update.py, .github/workflows/update.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: donnees, cancel-in-progress: false }
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update.py
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+      - name: Enregistre et remet le site en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet data.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Données à jour" data.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
